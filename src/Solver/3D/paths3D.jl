@@ -1,0 +1,50 @@
+module Paths3D
+    export get_paths_dict_3D
+    function get_paths_dict_3D(main_dir, model_folder_name)
+        paths_dict = Dict(
+            "path_to_training_trajectories" => string(main_dir, "/Datastorage/Reference/Training/trajectories.hdf5"),
+            "path_to_training_timesteps" => string(main_dir, "/Datastorage/Reference/Training/timesteps.hdf5"),
+            "path_to_validation_trajectories" => string(main_dir, "/Datastorage/Reference/Validation/trajectories.hdf5"),
+            "path_to_validation_timesteps" => string(main_dir, "/Datastorage/Reference/Validation/timesteps.hdf5"),
+            "path_to_reference_manual_testing_trajectories" =>  string(main_dir, "/Datastorage/Reference/ManualTesting/trajectories.hdf5"),
+            "path_to_reference_manual_testing_timesteps" => string(main_dir, "/Datastorage/Reference/ManualTesting/timesteps.hdf5"),
+            "path_to_reference_basset" =>  string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan1/trajectories_basset.hdf5"),
+            "path_to_reference_basset_timesteps" => string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan1/timesteps_basset.hdf5"),
+            "path_to_automated_testing_trajectories" => string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan1/trajectories.hdf5"),
+            "path_to_automated_testing_ref_trajectories_time" => string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan1/timesteps.hdf5"),
+            "path_to_automated_testing_trajectories_extrapolation" => string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan2/trajectories.hdf5"),
+            "path_to_automated_testing_ref_trajectories_time_extrapolation" => string(main_dir, "/Datastorage/Reference/AutomatedTesting/TSpan2/timesteps.hdf5"),
+            "path_to_timesteps" => string(main_dir, "/Datastorage/", model_folder_name, "/Training/timesteps.hdf5"), 
+            "path_to_solution" => string(main_dir, "/Datastorage/", model_folder_name, "/Training/solution.hdf5"), 
+            "path_to_timesteps_validation" => string(main_dir, "/Datastorage/", model_folder_name, "/Validation/timesteps.hdf5"), 
+            "path_to_solution_validation" => string(main_dir, "/Datastorage/", model_folder_name, "/Validation/solution.hdf5"), 
+            "path_to_timesteps_automated_testing_tspan_1" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan1/timesteps.hdf5"), 
+            "path_to_solution_automated_testing_tspan_1" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan1/solution.hdf5"),
+            "path_to_timesteps_automated_testing_tspan_2" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/timesteps.hdf5"), 
+            "path_to_solution_automated_testing_tspan_2" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/solution.hdf5"),
+            "path_to_ref_timesteps_manual_testing_method_val" => string(main_dir, "/Datastorage/Reference/ManualTesting/timesteps_method_val.hdf5"), 
+            "path_to_ref_solution_manual_testing_method_val" => string(main_dir, "/Datastorage/Reference/ManualTesting/traj_method_val.hdf5"),
+            "path_to_timesteps_manual_testing" => string(main_dir, "/Datastorage/", model_folder_name, "/ManualTesting/timesteps.hdf5"), 
+            "path_to_solution_manual_testing" => string(main_dir, "/Datastorage/", model_folder_name, "/ManualTesting/solution.hdf5"),
+            "path_to_info_file"=> string(main_dir, "/Datastorage/", model_folder_name, "/AdditionalInformation/ExperimentInformation.hdf5"),
+            "path_to_analyzing_file"=> string(main_dir, "/Datastorage/", model_folder_name, "/Training/AnalyzingData.hdf5"), 
+            "path_to_analyzing_file_tspan1"=> string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan1/AnalyzingData.hdf5"), 
+            "path_to_analyzing_file_tspan2"=> string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/AnalyzingData.hdf5"), 
+            "path_to_loss_file_adam"=> string(main_dir, "/Datastorage/", model_folder_name, "/Training/LossADAM.hdf5"), 
+            "path_to_test_loss_file_adam"=> string(main_dir, "/Datastorage/", model_folder_name, "/Training/TestLossADAM.hdf5"), 
+            "path_to_loss_file_bfgs"=> string(main_dir, "/Datastorage/", model_folder_name, "/Training/LossBFGS.hdf5"), 
+            "path_to_test_loss_file_bfgs"=> string(main_dir, "/Datastorage/", model_folder_name, "/Training/TestLossBFGS.hdf5"), 
+            "path_to_parameters_marge"=> string(main_dir, "/Datastorage/ExperimentParameters/MaRGEParams.json"), 
+            "path_to_parameters_ude"=> string(main_dir, "/Datastorage/ExperimentParameters/UDEParams.json"), 
+            "path_adam_load"=> string(main_dir, "/Datastorage/", model_folder_name, "/ModelParameters/adam_save.jld2"), 
+            "path_adam_save"=> string(main_dir, "/Datastorage/", model_folder_name, "/ModelParameters/adam_save.jld2"), 
+            "path_bfgs_load"=> string(main_dir, "/Datastorage/", model_folder_name, "/ModelParameters/adam_save.jld2"), #This is correct: BFGS needs to loade the adam pretrained params 
+            "path_bfgs_save"=> string(main_dir, "/Datastorage/", model_folder_name, "/ModelParameters/bfgs_save.jld2"), 
+            "path_analysis_parameters"=> string(main_dir, "/Datastorage/", model_folder_name, "/ModelParameters/bfgs_save.jld2"), 
+            "path_to_solution_automated_testing_tspan_1_basset_values" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/basset_values.hdf5"),
+            "path_to_solution_automated_testing_tspan_1_basset_values_integrated" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/basset_values_integrated.hdf5"),
+            "path_to_solution_automated_testing_tspan_1_basset_values_timesteps" => string(main_dir, "/Datastorage/", model_folder_name, "/AutomatedTesting/TSpan2/basset_timesteps.hdf5"),
+        )
+        return paths_dict
+    end
+end

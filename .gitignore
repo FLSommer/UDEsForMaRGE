@@ -1,0 +1,38 @@
+# Inore all hdf5 files
+*.hdf5
+*.h5
+
+# Ignore all pyc files
+*.pyc
+
+# Ignore jld2 pyc files (Model parameters)
+*.jld2
+
+# Ignore Text files
+*.txt
+
+# Ignore .mat files. Currently they are stored in extra folder
+*.mat
+
+# Ignore .dat files. 
+*.dat
+
+SimAndExpData/Data/*
+Solver/.CondaPkg/*
+
+# Ignore testing and helping files
+Solver/help.jl
+Solver/help.py
+
+# Ignore everything in Ignore folder
+Ignore/*
+Datastorage/*
+Data/*
+Datastorage_friday/*
+DatastorageOld/*
+DatastorageOld2/*
+FTLE/*
+LSTMEvaluation/*
+
+# New: Folder for slurm job (hpc)
+jobs/*
